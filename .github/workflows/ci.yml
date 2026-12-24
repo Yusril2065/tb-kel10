@@ -20,7 +20,7 @@ jobs:
           docker compose up -d --wait
           curl -fsS --retry 3 --retry-connrefused localhost:8080/health
       # P12: langkah Scan (Trivy, composer audit) disisipkan di sini
-      - name: Push ke GHCR
+    - name: Push ke GHCR
         if: github.event_name == 'push'
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" \
