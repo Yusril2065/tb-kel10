@@ -1,7 +1,7 @@
 
 # 0002 · Menggunakan PostgreSQL pada VM Terpisah
 
-Status: Diusulkan
+Status: Diterima
 Tanggal: 2026-12-17
 
 ## Konteks
