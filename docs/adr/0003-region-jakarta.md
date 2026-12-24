@@ -1,7 +1,7 @@
 
 # 0003 · Memilih Region Jakarta untuk Infrastruktur Cloud
 
-Status: Diusulkan
+Status: Diterima
 Tanggal: 2026-12-24
 
 ## Konteks
