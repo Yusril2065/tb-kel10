@@ -23,5 +23,6 @@ jobs:
     - name: Push ke GHCR
         if: github.event_name == 'push'
         run: |
-          printf '%s' "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          echo "${{ secrets.GITHUB_TOKEN }}" \
+            | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker push "$IMAGE"
