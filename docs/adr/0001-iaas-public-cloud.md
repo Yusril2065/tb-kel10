@@ -1,7 +1,7 @@
 
 # 0001 · Memilih IaaS pada Public Cloud
 
-Status: Diusulkan
+Status: Diterima
 Tanggal: 2026-12-24
 
 ## Konteks
