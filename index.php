@@ -37,7 +37,7 @@ $method = $_SERVER["REQUEST_METHOD"];
 
 if ($path === "/healthz") {
     json(["status" => "ok"]);
-} elseif ($path === "/health") {
+} elseif ($path === "/sehat") {
     json(["status" => "ok"]);
 } elseif ($path === "/sehat") {     // dalam: cek database, maks. 3 detik
     try {
