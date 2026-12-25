@@ -35,9 +35,11 @@ function json(array $data, int $code = 200): void
 $path = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
 $method = $_SERVER["REQUEST_METHOD"];
 
-if ($path === "/healthz") {            // dangkal: proses hidup
+if ($path === "/healthz") {
     json(["status" => "ok"]);
-} elseif ($path === "/sehat") {       // dalam: cek database, maks. 3 detik
+} elseif ($path === "/health") {
+    json(["status" => "ok"]);
+} elseif ($path === "/sehat") {     // dalam: cek database, maks. 3 detik
     try {
         db(3)->query("SELECT 1");
         json(["status" => "ok", "db" => "ok"]);
