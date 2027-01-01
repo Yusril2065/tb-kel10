@@ -1,20 +1,60 @@
 # Runbook · Alert: error rate 5xx > 5% (pending 30 s)
-Pemilik: Kelompok No · Diperbarui: 2026-MM-DD
-Grafana: Alerting › Alert rules › tb-kelNo › error rate 5xx > 5%
+
+**Pemilik:** Kelompok 10  
+**Diperbarui:** 2027-01-01
+
+**Grafana:** Alerting → Alert rules → tb-kel10 → error rate 5xx > 5%
+
 ## 1. Gejala dan dasbor
-- Alert Pending lalu Firing; /health menjawab 503; halaman / menjawab 500
-- Uji kelompok (D.2): db mati JAM -> Pending +.. s -> Firing +.. s
-## 2. Cek cepat (<= 5 menit)
-curl -s -o /dev/null -w "%{http_code}\n" $URL/health
-docker compose ps # lab: db Up (healthy)?
-docker compose logs app --tail 20 # lab: PHP Fatal error / SQLSTATE?
-- Production: tab Logs Render; deploy dalam 1 jam terakhir? (tab Actions)
+
+- Alert berubah dari Pending menjadi Firing.
+- Endpoint `/health` dapat mengalami error 503.
+- Halaman `/` dapat mengalami error 500.
+- Hasil latihan D.2:
+  - Database dihentikan: 09:10:07 (waktu terminal).
+  - Pending: 16:10:40 WIB.
+  - Firing: 16:11:10 WIB.
+  - Selisih Pending ke Firing: 30 detik.
+  - Database dinyalakan kembali: 09:16:17 (waktu terminal).
+
+## 2. Cek cepat (maksimal 5 menit)
+
+Periksa endpoint kesehatan aplikasi:
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/health
+```
+
+Periksa status container:
+
+```bash
+docker compose ps
+```
+
+Periksa log aplikasi:
+
+```bash
+docker compose logs app --tail 20
+```
+
 ## 3. Mitigasi (jika ... maka ...)
-- db mati -> nyalakan db (lab: docker compose start db), tunggu /health 200
-- deploy < 1 jam lalu -> rollback (langkah 5)
+
+- Jika database mati, jalankan:
+
+```bash
+docker compose start db
+```
+
+- Tunggu sampai database berstatus `healthy`.
+- Periksa kembali endpoint `/health` sampai menghasilkan HTTP 200.
+- Jika deployment terbaru menyebabkan gangguan, lakukan rollback ke versi sebelumnya.
+
 ## 4. Eskalasi
-- 15 menit belum pulih -> panggil IC (NAMA) lewat grup WA kelompok
-- Data pribadi terdampak? -> NAMA memutuskan, NAMA menulis pemberitahuan
+
+- Jika 15 menit belum pulih, hubungi Incident Commander (IC) melalui grup WhatsApp kelompok.
+- Jika data pribadi terdampak, IC menentukan tindakan dan penanggung jawab pemberitahuan.
+
 ## 5. Rollback
-- Render: deploy ulang tag image sebelumnya (fitur Rollback di Render)
-- Pulih bila /health 200 dan alert kembali Normal
+
+- Jika deployment menyebabkan gangguan, deploy ulang tag image sebelumnya melalui fitur Rollback Render.
+- Insiden dinyatakan pulih jika `/health` mengembalikan HTTP 200 dan alert kembali Normal.
